@@ -1,0 +1,11 @@
+name: echecs
+publish_to: none
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  chess: ^0.8.1
+  supabase_flutter: ^2.0.0
+flutter:
+  uses-material-design: true
