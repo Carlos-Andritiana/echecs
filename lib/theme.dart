@@ -2,20 +2,13 @@ import 'package:flutter/material.dart';
 
 const gold = Color(0xFFE9B949);
 const background = BoxDecoration(
-    gradient: RadialGradient(
-        radius: 1.1, colors: [Color(0xFF1F4E5F), Color(0xFF0A141F)]));
-const wood = BoxDecoration(
-  gradient: LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [Color(0xFF4A2C1D), Color(0xFF7A4A2B), Color(0xFF4A2C1D)]),
-  border: Border(bottom: BorderSide(color: gold, width: 4)),
-);
+    image: DecorationImage(
+        image: AssetImage('asset/background.jpg'), fit: BoxFit.cover));
 
 class ChessPage extends StatelessWidget {
-  final String title;
+  final String? title;
   final Widget child;
-  const ChessPage({super.key, required this.title, required this.child});
+  const ChessPage({super.key, this.title, required this.child});
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -23,7 +16,6 @@ class ChessPage extends StatelessWidget {
           decoration: background,
           child: Column(children: [
             Container(
-              decoration: wood,
               padding: EdgeInsets.fromLTRB(
                   8, MediaQuery.of(context).padding.top + 12, 8, 14),
               child: Row(children: [
@@ -33,12 +25,14 @@ class ChessPage extends StatelessWidget {
                         ? const BackButton(color: gold)
                         : null),
                 Expanded(
-                    child: Text(title,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            color: gold,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900))),
+                    child: title == null || title!.isEmpty
+                        ? const SizedBox.shrink()
+                        : Text(title!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: gold,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w900))),
                 const SizedBox(width: 48),
               ]),
             ),

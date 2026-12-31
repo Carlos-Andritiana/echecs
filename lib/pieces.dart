@@ -4,13 +4,18 @@ import 'package:flutter/material.dart';
 class PiecePainter extends CustomPainter {
   final String type; // p, n, b, r, q, k
   final bool white;
-  PiecePainter(this.type, this.white);
+  final bool fit;
+  PiecePainter(this.type, this.white, {this.fit = false});
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.translate(0, -size.height * .25);
-    canvas.scale(size.width / 100, size.height / 100);
+    if (fit) {
+      canvas.scale(size.width / 100, size.height / 125);
+    } else {
+      canvas.translate(0, -size.height * .25);
+      canvas.scale(size.width / 100, size.height / 100);
+    }
 
     // ombre, lumière, teinte, ombre propre, reflet du bord
     final c = white
@@ -165,5 +170,6 @@ class PiecePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(PiecePainter old) => old.type != type || old.white != white;
+  bool shouldRepaint(PiecePainter old) =>
+      old.type != type || old.white != white || old.fit != fit;
 }

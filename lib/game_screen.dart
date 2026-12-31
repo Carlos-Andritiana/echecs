@@ -287,7 +287,7 @@ class _GameScreenState extends State<GameScreen> {
     return ChessPage(
       title: online
           ? 'PARTIE ${widget.gameId}'
-          : (vsAi ? 'VS ORDINATEUR' : '2 JOUEURS'),
+          : '',
       child: Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
         Text(status,
             textAlign: TextAlign.center,

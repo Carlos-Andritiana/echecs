@@ -9,3 +9,9 @@ dependencies:
   supabase_flutter: ^2.0.0
 flutter:
   uses-material-design: true
+  assets:
+    - asset/background.jpg
+  fonts:
+    - family: EchecsBold
+      fonts:
+        - asset: asset/bold.ttf
